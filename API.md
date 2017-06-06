@@ -25,7 +25,7 @@ you can also change the default parameters:
 
 When logging on the web, you don't have any knowledge of the event-generators (browsers!) ahead of time. This presents a problem: how do you group events that originated from the same user-agent, and how do you differentiate users? Even if you have their IP address, that's not a strong guarantee of uniqueness.
 
-The `trace_code` option adds a string that's unique to each user-agent, giving you a handle to search against in the [Logentries](https://logentries.com/) dashboard.
+The `trace_code` option adds a string that's unique to each user-agent, giving you a handle to search against in the [Insight](https://insight.rapid7.com/) dashboard.
 
 #### Encryption
 
@@ -106,7 +106,7 @@ LE.error("an ERROR level event");
 
 ### Ad blockers
 
-If you find that the script or its requests are blocked by ad blockers, you can load the script from your own domain and proxy the requests (which look like `https://js.logentries.com/v1/logs/94e2188b-506a-40cd-8601-9be0f40ede27`) through your own domain as well, using the [LEENDPOINT global option](https://github.com/logentries/le_js/blob/master/product/le.js#L79). Here's how:
+If you find that the script or its requests are blocked by ad blockers, you can load the script from your own domain and proxy the requests (which look like `https://us.webhook.logs.insight.rapid7.com/v1/logs/94e2188b-506a-40cd-8601-9be0f40ede27`) through your own domain as well, using the [LEENDPOINT global option](https://github.com/logentries/le_js/blob/master/product/le.js#L79). Here's how:
 
 ```js
 window.LEENDPOINT = window.location.host + '/le/v1';  // in LE: _endpoint = (_SSL ? "https://" : "http://") + _endpoint + "/logs/" + _token;
@@ -122,12 +122,14 @@ In your web server's config, you need to proxy `/le/...` to `js.logentries.com/.
         // unfortunately, none of the proxy headers are interpreted correctly
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $remote_addr;
-        proxy_pass https://js.logentries.com;
+        proxy_pass https://REGION.webhook.logs.insight.rapid7.com;
     }
 
-Unfortunately, this endpoint used in the above example, 'js.logentries.com', sets the parameters as default and ignores any extra parameters parsed with the LE.init().
+Replace REGION with the data center that your InsightOps account is based in e.g. "eu" or "us"
 
-To use these params, you should send the messages to 'webhook.logentries.com/noformat/logs'
+This endpoint used in the above example, sets the parameters as default and ignores any extra parameters parsed with the LE.init().
+
+To use these params, you should send the messages to 'REGION.webhook.logs.insight.rapid7.com/noformat/logs'
 
 with this set up: 
 
@@ -147,7 +149,9 @@ example for nginx:
     # unfortunately, none of the proxy headers are interpreted correctly
                 proxy_set_header X-Real-IP $remote_addr;
                 proxy_set_header X-Forwarded-For $remote_addr;
-                proxy_pass http://webhook.logentries.com/noformat/logs;
+                proxy_pass http://REGION.webhook.logs.insight.rapid7.com/noformat/logs;
         }
 
-Unfortunately, LogEntries doesn't parse the proxy headers correctly, and all logged data will appear as if it came from your proxy server. Vote for [issue #50](https://github.com/logentries/le_js/issues/50) to have this fixed.
+replace REGION with the data center that your InsightOps account is based in (e.g. "us" or "eu").
+
+LogEntries doesn't parse the proxy headers so all logged data will appear as if it came from your proxy server.
