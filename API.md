@@ -2,7 +2,7 @@
 
 ### init()
 
-You must call `init` to set up _le.js_. At a minimum you must specify a token:
+You must call `init` to set up _le.js_. At a minimum you must specify a token and a region that corresponds to the data center that your InsightOps account is in (e.g. us or eu):
 
 ```javascript
 LE.init('YOUR-LOG-TOKEN', region='YOUR INSIGHTOPS REGION (us / eu)');
