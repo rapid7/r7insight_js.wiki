@@ -5,7 +5,7 @@
 You must call `init` to set up _le.js_. At a minimum you must specify a token:
 
 ```javascript
-LE.init('YOUR-LOG-TOKEN');
+LE.init('YOUR-LOG-TOKEN', region='YOUR INSIGHTOPS REGION (us / eu)');
 ```
 
 you can also change the default parameters:
@@ -13,11 +13,11 @@ you can also change the default parameters:
 
 | Option        | Description           | Default |  Example  |
 | ------------- | ------------- | ---- | ----- |
-| __token__      | __Mandatory__. The Logentries log token | N/A | `LE.init('TOKEN')` _or_  `LE.init({token: 'TOKEN'})` |
+| __token__      | __Mandatory__. The InsightOps log token | N/A | `LE.init('TOKEN')` _or_  `LE.init({token: 'TOKEN'})` |
 | __ssl__      | Use SSL/TLS to send events. See [encryption](./API#encryption) | `true` | `LE.init({token: 'TOKEN', ssl: false})` |
 | __catchall__      | Log any uncaught JavaScript exceptions. This replaces the `window.onerror` handler, but if you've specified one already, it'll invoke that one *afterwards* | `false` | `LE.init({token: 'TOKEN', catchall: true})` |
 | __trace__ | Adds a randomly generated [trace code](./API#tracing) | `true` | `LE.init({token: 'TOKEN', trace: true})` |
-| __no_format__ | Sends events to logentries verbatim. | `false` | `LE.init({token: 'TOKEN', no_format: true})` |
+| __no_format__ | Sends events to InsightOps verbatim. | `false` | `LE.init({token: 'TOKEN', no_format: true})` |
 | __page_info__ | Append basic information about browser capabilities. Options are `never`, `per-page` and `per-entry`. See [page info](./API#page-info) | `'never'` | `LE.init({token: 'TOKEN', page_info: 'per-page'})` |
 | __print__ | Echo events to the screen via the `console` object. This will logged at the same level as the call to `LE`, e.g. `LE.warn(msg)` => `console.warn(msg)`. See [log levels](./API#log-levels) | `false` | `LE.init({token: 'TOKEN', print: true})` |
 
@@ -29,7 +29,7 @@ The `trace_code` option adds a string that's unique to each user-agent, giving y
 
 #### Encryption
 
-By default, le.js encrypts calls to the Logentries service with [TLS](http://en.wikipedia.org/wiki/Transport_Layer_Security). In certain versions of IE, log events are sent in the clear regardless of configuration due to the constraints of the [XDomainRequest](http://blogs.msdn.com/b/ieinternals/archive/2010/05/13/xdomainrequest-restrictions-limitations-and-workarounds.aspx) specification. Specifically, if the page was served via plain *http*, log data will be as well.
+By default, le.js encrypts calls to the InsightOps service with [TLS](http://en.wikipedia.org/wiki/Transport_Layer_Security). In certain versions of IE, log events are sent in the clear regardless of configuration due to the constraints of the [XDomainRequest](http://blogs.msdn.com/b/ieinternals/archive/2010/05/13/xdomainrequest-restrictions-limitations-and-workarounds.aspx) specification. Specifically, if the page was served via plain *http*, log data will be as well.
 
 #### Page info
 
@@ -106,14 +106,14 @@ LE.error("an ERROR level event");
 
 ### Ad blockers
 
-If you find that the script or its requests are blocked by ad blockers, you can load the script from your own domain and proxy the requests (which look like `https://us.webhook.logs.insight.rapid7.com/v1/logs/94e2188b-506a-40cd-8601-9be0f40ede27`) through your own domain as well, using the [LEENDPOINT global option](https://github.com/logentries/le_js/blob/master/product/le.js#L79). Here's how:
+If you find that the script or its requests are blocked by ad blockers, you can load the script from your own domain and proxy the requests (which look like `https://us.webhook.logs.insight.rapid7.com/v1/logs/94e2188b-506a-40cd-8601-9be0f40ede27`) through your own domain as well, using the [LEENDPOINT global option](https://github.com/rapdi7/r7insight_js/blob/master/product/le.js#L79). Here's how:
 
 ```js
 window.LEENDPOINT = window.location.host + '/le/v1';  // in LE: _endpoint = (_SSL ? "https://" : "http://") + _endpoint + "/logs/" + _token;
 LE.init({ ...});
 ```
 
-In your web server's config, you need to proxy `/le/...` to `js.logentries.com/...`. Here's an example for nginx:
+In your web server's config, you need to proxy `/le/...` to `eu|us.js.logs.insight.rapid7.com/...`. Here's an example for nginx:
 
     # Proxy Logentries
     location /le/ {
@@ -122,7 +122,7 @@ In your web server's config, you need to proxy `/le/...` to `js.logentries.com/.
         // unfortunately, none of the proxy headers are interpreted correctly
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $remote_addr;
-        proxy_pass https://REGION.webhook.logs.insight.rapid7.com;
+        proxy_pass https://us.webhook.logs.insight.rapid7.com;
     }
 
 Replace REGION with the data center that your InsightOps account is based in e.g. "eu" or "us"
@@ -140,12 +140,12 @@ LE.init({ ...});
 
 example for nginx:
 
-     # Proxy Logentries
+     # Proxy InsightOps
         location /le/ {
                 root /data/www;
                 rewrite ^/(.*)$ /$1 break;
     # remove the '/le' part from the path, leaving /v1/logs/xxxxxxxx-xxxx-...
-                proxy_set_header Host webhook.logentries.com/noformat/logs;
+                proxy_set_header Host us.webhook.logs.insight.rapid7.com/noformat/logs;
     # unfortunately, none of the proxy headers are interpreted correctly
                 proxy_set_header X-Real-IP $remote_addr;
                 proxy_set_header X-Forwarded-For $remote_addr;
@@ -154,4 +154,4 @@ example for nginx:
 
 replace REGION with the data center that your InsightOps account is based in (e.g. "us" or "eu").
 
-LogEntries doesn't parse the proxy headers so all logged data will appear as if it came from your proxy server.
+InsightOps doesn't parse the proxy headers so all logged data will appear as if it came from your proxy server.
