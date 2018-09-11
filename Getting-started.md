@@ -9,7 +9,7 @@
     <script src="/js/le.min.js"></script>
     <script>
       // Set up le.js
-      LE.init('YOUR-LOG-TOKEN', region: 'YOUR INSIGHTOPS REGION (EU/US)');
+      LE.init('YOUR-LOG-TOKEN', region: 'YOUR INSIGHTOPS REGION (e.g. us)');
     </script>
   </head>
   ...
