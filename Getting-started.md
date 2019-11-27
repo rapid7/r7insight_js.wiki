@@ -21,7 +21,7 @@
 ...
 <script>
   // log something
-  LE.log("Hello, logger!");
+  R7Insight.log("Hello, logger!");
 </script>
 ```
 
