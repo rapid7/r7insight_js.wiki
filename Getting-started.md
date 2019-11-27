@@ -9,7 +9,7 @@
     <script src="/js/r7insight.min.js"></script>
     <script>
       // Set up r7insight.js
-      R7Insight.init('YOUR-LOG-TOKEN', region: 'YOUR INSIGHT REGION (e.g. us)');
+      R7Insight.init('YOUR-LOG-TOKEN', region: 'YOUR INSIGHT PLATFORM REGION (e.g. us)');
     </script>
   </head>
   ...
