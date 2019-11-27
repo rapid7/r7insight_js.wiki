@@ -5,7 +5,7 @@
 You must call `init` to set up _r7insight.js_. At a minimum you must specify a token and a region that corresponds to the data center that your Insight Platform account is in (e.g. us or eu):
 
 ```javascript
-LE.init('YOUR-LOG-TOKEN', region='YOUR INSIGHT PLATFORM REGION (us / eu)');
+R7Insight.init('YOUR-LOG-TOKEN', region='YOUR INSIGHT PLATFORM REGION (us / eu)');
 ```
 
 you can also change the default parameters:
