@@ -25,6 +25,6 @@
 </script>
 ```
 
-* Check out the [API](https://github.com/rapid/r7insight_js/wiki/API) for more details.
+* Check out the [API](https://github.com/rapid7/r7insight_js/wiki/API) for more details.
 
 Need a token? Start your [free trial](https://insight.rapid7.com/register) if you don't already have an account.
