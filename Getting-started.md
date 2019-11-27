@@ -1,4 +1,4 @@
-* Get the latest build [here](https://github.com/rapid7/r7insight_js/tree/master/product). You probably want to use __le.min.js__ in production.
+* Get the latest build [here](https://github.com/rapid7/r7insight_js/tree/master/product). You probably want to use __r7insight.min.js__ in production.
 
 * Include the library in your page:
 
@@ -6,10 +6,10 @@
 <html lang="en">
   <head>
     <title>your page</title>
-    <script src="/js/le.min.js"></script>
+    <script src="/js/r7insight.min.js"></script>
     <script>
-      // Set up le.js
-      LE.init('YOUR-LOG-TOKEN', region: 'YOUR INSIGHTOPS REGION (e.g. us)');
+      // Set up r7insight.js
+      R7Insight.init('YOUR-LOG-TOKEN', region: 'YOUR INSIGHT REGION (e.g. us)');
     </script>
   </head>
   ...
