@@ -15,11 +15,11 @@ you can also change the default parameters:
 | ------------- | ------------- | ---- | ----- |
 | __token__ and __region__     | __Mandatory__. The Insight log token | N/A | `R7Insight.init('TOKEN', region: 'eu')` _or_  `R7Insight.init({token: 'TOKEN', region: 'us'})` |
 | __ssl__      | Use SSL/TLS to send events. See [encryption](./API#encryption) | `true` | `R7Insight.init({token: 'TOKEN', ssl: false})` |
-| __catchall__      | Log any uncaught JavaScript exceptions. This replaces the `window.onerror` handler, but if you've specified one already, it'll invoke that one *afterwards* | `false` | `R7Insight.init({token: 'TOKEN', region='eu', catchall: true})` |
-| __trace__ | Adds a randomly generated [trace code](./API#tracing) | `true` | `R7Insight.init({token: 'TOKEN', region='eu', trace: true})` |
-| __no_format__ | Sends events to Insight verbatim. | `false` | `R7Insight.init({token: 'TOKEN',region='eu', no_format: true})` |
-| __page_info__ | Append basic information about browser capabilities. Options are `never`, `per-page` and `per-entry`. See [page info](./API#page-info) | `'never'` | `R7Insight.init({token: 'TOKEN', region='eu',page_info: 'per-page'})` |
-| __print__ | Echo events to the screen via the `console` object. This will logged at the same level as the call to `R7Insight`, e.g. `R7Insight.warn(msg)` => `console.warn(msg)`. See [log levels](./API#log-levels) | `false` | `R7Insight.init({token: 'TOKEN',region='eu', print: true})` |
+| __catchall__      | Log any uncaught JavaScript exceptions. This replaces the `window.onerror` handler, but if you've specified one already, it'll invoke that one *afterwards* | `false` | `R7Insight.init({token: 'TOKEN', region: 'eu', catchall: true})` |
+| __trace__ | Adds a randomly generated [trace code](./API#tracing) | `true` | `R7Insight.init({token: 'TOKEN', region: 'eu', trace: true})` |
+| __no_format__ | Sends events to Insight verbatim. | `false` | `R7Insight.init({token: 'TOKEN',region: 'eu', no_format: true})` |
+| __page_info__ | Append basic information about browser capabilities. Options are `never`, `per-page` and `per-entry`. See [page info](./API#page-info) | `'never'` | `R7Insight.init({token: 'TOKEN', region: 'eu',page_info: 'per-page'})` |
+| __print__ | Echo events to the screen via the `console` object. This will logged at the same level as the call to `R7Insight`, e.g. `R7Insight.warn(msg)` => `console.warn(msg)`. See [log levels](./API#log-levels) | `false` | `R7Insight.init({token: 'TOKEN',region: 'eu', print: true})` |
 
 #### Tracing
 
