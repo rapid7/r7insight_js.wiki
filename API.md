@@ -13,7 +13,7 @@ you can also change the default parameters:
 
 | Option        | Description           | Default |  Example  |
 | ------------- | ------------- | ---- | ----- |
-| __token__ and __region__     | __Mandatory__. The Insight log token | N/A | `R7Insight.init('TOKEN', region='eu')` _or_  `R7Insight.init({token: 'TOKEN', region='us'})` |
+| __token__ and __region__     | __Mandatory__. The Insight log token | N/A | `R7Insight.init('TOKEN', region: 'eu')` _or_  `R7Insight.init({token: 'TOKEN', region: 'us'})` |
 | __ssl__      | Use SSL/TLS to send events. See [encryption](./API#encryption) | `true` | `R7Insight.init({token: 'TOKEN', ssl: false})` |
 | __catchall__      | Log any uncaught JavaScript exceptions. This replaces the `window.onerror` handler, but if you've specified one already, it'll invoke that one *afterwards* | `false` | `R7Insight.init({token: 'TOKEN', region='eu', catchall: true})` |
 | __trace__ | Adds a randomly generated [trace code](./API#tracing) | `true` | `R7Insight.init({token: 'TOKEN', region='eu', trace: true})` |
