@@ -108,15 +108,14 @@ R7Insight.error("an ERROR level event");
 
 If you find that the script or its requests are blocked by ad blockers, you can load the script from your own domain and proxy the requests (which look like `https://us.webhook.logs.insight.rapid7.com/v1/logs/94e2188b-506a-40cd-8601-9be0f40ede27`) through your own domain as well, using the [LEENDPOINT global option](https://github.com/rapdi7/r7insight_js/blob/master/product/r7insight.js#L79). Here's how:
 
-If your custom url resembles https://<region>.my-hostname.<ext> then you would set the region as normal :
+If your custom url resembles `https://<region>.my-hostname.<ext>`, then you would set the region as normal :
 
 ```js
 window.LEENDPOINT = window.location.host + '/r7insight/v1';  // in R7Insight: _endpoint = (_SSL ? "https://" : "http://") + _endpoint + "/logs/" + _token;
 
 R7Insight.init({
   token : 'YOUR-LOG-TOKEN',
-  region : 'YOUR INSIGHT PLATFORM REGION (us / eu)')
-+});
+  region : 'YOUR INSIGHT PLATFORM REGION (us / eu)'});
 ```
 
 If you wanted to pass traffic to the same domain the site is running on you would need to set `region = 'custom'`
@@ -126,8 +125,7 @@ window.LEENDPOINT = window.location.host + '/r7insight/v1';  // in R7Insight: _e
 
 R7Insight.init({
   token : 'YOUR-LOG-TOKEN',
-  region : 'custom')
-+});
+  region : 'custom'});
 ```
 
 In your web server’s config, you need to proxy `/r7insight/...` to `eu|[us.js.logs.insight.rapid7.com/](http://us.js.logs.insight.rapid7.com/)...`. 
