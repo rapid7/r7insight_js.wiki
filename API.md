@@ -108,50 +108,57 @@ R7Insight.error("an ERROR level event");
 
 If you find that the script or its requests are blocked by ad blockers, you can load the script from your own domain and proxy the requests (which look like `https://us.webhook.logs.insight.rapid7.com/v1/logs/94e2188b-506a-40cd-8601-9be0f40ede27`) through your own domain as well, using the [LEENDPOINT global option](https://github.com/rapdi7/r7insight_js/blob/master/product/r7insight.js#L79). Here's how:
 
-```js
-window.LEENDPOINT = window.location.host + '/le/v1';  // in R7Insight: _endpoint = (_SSL ? "https://" : "http://") + _endpoint + "/logs/" + _token;
-R7Insight.init({ ...});
-```
-
-In your web server's config, you need to proxy `/R7Insight/...` to `eu|us.js.logs.insight.rapid7.com/...`. Here's an example for nginx:
-
-    # Proxy Logentries
-    location /R7Insight/ {
-        rewrite ^/le/(.*)$ /$1 break;  # remove the '/R7Insight' part from the path, leaving /v1/logs/xxxxxxxx-xxxx-...
-        proxy_set_header Host js.logentries.com;
-        // unfortunately, none of the proxy headers are interpreted correctly
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $remote_addr;
-        proxy_pass https://us.webhook.logs.insight.rapid7.com;
-    }
-
-Replace REGION with the data center that your InsightOps account is based in e.g. "eu" or "us"
-
-This endpoint used in the above example, sets the parameters as default and ignores any extra parameters parsed with the R7Insight.init().
-
-To use these params, you should send the messages to 'REGION.webhook.logs.insight.rapid7.com/noformat/logs'
-
-with this set up: 
+If your custom url resembles https://<region>.my-hostname.<ext> then you would set the region as normal :
 
 ```js
-window.LEENDPOINT = window.location.host;  // in R7Insight: _endpoint = (_SSL ? "https://" : "http://") + _endpoint + "/logs/" + _token;
-R7Insight.init({ ...});
+window.LEENDPOINT = window.location.host + '/r7insight/v1';  // in R7Insight: _endpoint = (_SSL ? "https://" : "http://") + _endpoint + "/logs/" + _token;
+
+R7Insight.init({
+  token : 'YOUR-LOG-TOKEN',
+  region : 'YOUR INSIGHT PLATFORM REGION (us / eu)')
++});
 ```
 
-example for nginx:
+If you wanted to pass traffic to the same domain the site is running on you would need to set `region = 'custom'`
 
-     # Proxy InsightOps
-        location /R7Insight/ {
-                root /data/www;
-                rewrite ^/(.*)$ /$1 break;
-    # remove the '/R7Insight' part from the path, leaving /v1/logs/xxxxxxxx-xxxx-...
-                proxy_set_header Host us.webhook.logs.insight.rapid7.com/noformat/logs;
-    # unfortunately, none of the proxy headers are interpreted correctly
-                proxy_set_header X-Real-IP $remote_addr;
-                proxy_set_header X-Forwarded-For $remote_addr;
-                proxy_pass http://REGION.webhook.logs.insight.rapid7.com/noformat/logs;
-        }
+```js
+window.LEENDPOINT = window.location.host + '/r7insight/v1';  // in R7Insight: _endpoint = (_SSL ? "https://" : "http://") + _endpoint + "/logs/" + _token;
 
-replace REGION with the data center that your InsightOps account is based in (e.g. "us" or "eu").
+R7Insight.init({
+  token : 'YOUR-LOG-TOKEN',
+  region : 'custom')
++});
+```
 
-Insight doesn't parse the proxy headers so all logged data will appear as if it came from your proxy server.
+In your web server’s config, you need to proxy `/r7insight/...` to `eu|[us.js.logs.insight.rapid7.com/](http://us.js.logs.insight.rapid7.com/)...`. 
+
+Region is set to REGION (change this to the region you require (eu/us)). Headers are based on the ones required behind cloudfront and elb in AWS. TLS communication is assumed to be the norm.
+We rewrite away our custom path and use a variable for the hostname to avoid nginx pinning to a specific IP (workaround to use nginx dns-resolver http://nginx.org/en/docs/http/ngx_http_core_module.html#resolver)
+in AWS our nginx http{} config section would contain something like :
+
+```nginx
+# DNS Resolver
+  resolver 169.254.169.253 valid=15s ipv6=off;
+  resolver_timeout 15s;
+ ```
+
+Here’s an example proxy location for nginx (this would sit inside your sites `server{}` configuration) :
+
+```nginx
+location /r7insight/ {
+    set $logentries REGION.webhook.logs.insight.rapid7.com;
+    rewrite ^/r7insight/(.*)$ /noformat/logs$1 break;
+ 
+    proxy_set_header X-Forwarded-For $http_x_forwarded_for;
+    proxy_set_header X-Real-IP $proxy_add_x_forwarded_for;
+
+    proxy_ssl_protocols TLSv1.2;
+    proxy_ssl_server_name on;
+ 
+    proxy_set_header Host $logentries;
+    proxy_pass https://$logentries;
+}
+```
+
+Replace REGION with the data center that your InsightOps account is based in (e.g. “us” or “eu”).
+Insight doesn’t parse the proxy headers so all logged data will appear as if it came from your proxy server. 
